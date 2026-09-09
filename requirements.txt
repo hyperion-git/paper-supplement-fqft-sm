@@ -1,0 +1,7 @@
+# Exact symbolic verification ledger -- dependencies.
+# The ledger imports only sympy (plus the Python standard library); the version
+# below is the one the reported results were produced with.
+sympy==1.14.0
+
+# Present in the reference environment, but not imported by the ledger:
+# numpy==2.4.2

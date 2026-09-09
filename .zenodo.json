@@ -1,0 +1,36 @@
+{
+  "upload_type": "software",
+  "title": "Exact symbolic verification ledger for: Fermion quantum field theory on curved and non-inertial backgrounds in standard-Minkowski form",
+  "creators": [
+    {
+      "name": "Di Pumpo, Fabio",
+      "orcid": "0000-0002-6304-6183"
+    },
+    {
+      "name": "Asano, Tobias",
+      "orcid": "0000-0002-6257-8815"
+    },
+    {
+      "name": "Friedrich, Alexander",
+      "orcid": "0000-0003-0588-1989"
+    },
+    {
+      "name": "Paz, Gil",
+      "orcid": "0000-0001-5605-2043"
+    },
+    {
+      "name": "Giese, Enno",
+      "orcid": "0000-0002-1126-6352"
+    }
+  ],
+  "license": "CC-BY-NC-4.0",
+  "description": "Exact sympy re-derivation of every equation of the accompanying paper: one self-contained script per derivation step, 23 steps and 307 asserted checks in total, using exact arithmetic only (sympy Rationals, symbolic radicals and exact first-order jets of a generic vierbein) so that a passing check is a symbolic identity rather than a numerical coincidence.",
+  "keywords": [
+    "sympy",
+    "Dirac equation",
+    "curved spacetime",
+    "ADM foliation",
+    "verification"
+  ],
+  "related_identifiers": []
+}
