@@ -99,6 +99,6 @@ If you use this package, please cite both the paper and this repository.
 on curved and non-inertial backgrounds in standard-Minkowski form*, submitted to Physical Review D
 (2026).
 
-**This repository.** <https://github.com/hyperion-git/paper-supplement-fqft-sm>. A Zenodo archive
-with a DOI will follow publication; the DOI should be preferred once it exists. Machine-readable
-metadata for both is in `CITATION.cff`.
+**This repository.** <https://github.com/hyperion-git/paper-supplement-fqft-sm>, release
+`v1.1.0-revision` for the revised manuscript. The package will also be archived on Zenodo; once a DOI
+exists, it should be preferred. Machine-readable metadata for both is in `CITATION.cff`.
