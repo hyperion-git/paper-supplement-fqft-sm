@@ -15,9 +15,10 @@ The module-level switch OMEGA_SLOT selects the slot order of the spin connection
         omega_{mu IJ} = g_{nu lambda} E^lambda_I ( d_mu E^nu_J + Gamma^nu_{mu sigma} E^sigma_J ),
     used together with  Gamma_mu = + omega_{mu IJ} [gamma^I, gamma^J] / 8.
   * "I" puts the derivative on the first local slot instead; since omega is antisymmetric this is the
-    same object with the opposite sign.  It is the asserted control: steps S02, S36 and S37 assert that
-    this alternative FAILS the corresponding identities, which is what makes those checks discriminating.
-Independently of the switch, the same three steps hard-code the opposite sign of Gamma_mu as a control
+    same object with the opposite sign.  It is the asserted control: steps S02, S36 and S37, and many steps from
+    S50 on, assert that this alternative FAILS the corresponding identities, which is what makes those checks
+    discriminating.
+Independently of the switch, S02, S36 and S37 hard-code the opposite sign of Gamma_mu as a control
 and assert that it fails as well.
 """
 import sys
@@ -135,8 +136,13 @@ def Gamma_spinor(om, sign=+1):
 
 
 def is_zero(M):
-    """Exact zero test for a Matrix/expression with rational (possibly complex) entries: expand, compare."""
+    """Exact zero test for a Matrix/expression with rational (possibly complex) entries, or a list of them: expand, compare.
+    An empty argument is an error, not a zero."""
+    if isinstance(M, (list, tuple)):
+        assert len(M) > 0, "zero test of an empty list"
+        return all(is_zero(x) for x in M)
     if hasattr(M, "applyfunc"):
+        assert M.rows * M.cols > 0, "zero test of an empty matrix"
         return M.applyfunc(sp.expand) == zeros(*M.shape)
     return sp.expand(M) == 0
 
@@ -158,14 +164,15 @@ class Ledger:
         print(f"=== {step}: {title}")
 
     def check(self, label, expr_is_zero, simp=None):
-        simp = simp or rsimp
         """expr_is_zero: sympy expression/Matrix that must simplify to zero, or a bool."""
+        simp = simp or rsimp
         self.n += 1
-        if isinstance(expr_is_zero, bool):
-            ok = expr_is_zero
+        if isinstance(expr_is_zero, (bool, sp.logic.boolalg.BooleanAtom)):
+            ok = bool(expr_is_zero)
         else:
             z = expr_is_zero
             if hasattr(z, "applyfunc"):
+                assert z.rows * z.cols > 0, f"empty matrix passed to the check: {label}"
                 z = z.applyfunc(simp)
                 ok = z == zeros(*z.shape)
             else:

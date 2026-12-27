@@ -24,7 +24,7 @@
     }
   ],
   "license": "CC-BY-NC-4.0",
-  "description": "Exact sympy re-derivation of every equation of the accompanying paper: one self-contained script per derivation step, 23 steps and 307 asserted checks in total, using exact arithmetic only (sympy Rationals, symbolic radicals and exact first-order jets of a generic vierbein) so that a passing check is a symbolic identity rather than a numerical coincidence.",
+  "description": "Exact sympy re-derivation of the equations of the accompanying paper: one script per derivation step, 50 steps and 3450 asserted checks in total, using exact arithmetic only (sympy Rationals, symbolic radicals and exact jets of a generic vierbein), so that a passing check is an exact zero, either a symbolic identity or an identity evaluated on generic rational data.",
   "keywords": [
     "sympy",
     "Dirac equation",

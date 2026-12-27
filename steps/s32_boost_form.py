@@ -4,7 +4,8 @@
       Parametrize E^(n) = (cosh th, -sinh th u_i), u rational unit vector: then theta_i = th u_i and the claim reads
       C^+_0 = cosh(th/2), C^+_i = sinh(th/2) u_i.  The exponential is evaluated (i) by sympy's matrix exp for u along an axis,
       (ii) in general via the ODE characterization F'(s) = (u.gamma^0 gamma/2) F(s), F(0) = 1, F(s) = cosh(s/2) + sinh(s/2) u.gamma^0 gamma.
-  (b) minus solution: (E_i/|E|) gamma^0 gamma^i T_{gamma0}^{-1} equals C^-_I gamma^0 gamma^I  -- up to the global sign discussed in the footnote (line 643).
+  (b) minus solution: -(E_i/|E|) gamma^0 gamma^i T_{gamma0}^{-1} = C^-_I gamma^0 gamma^I exactly, including the global sign.  (The version at
+      submission had no minus sign and agreed up to the global sign that the footnote declares irrelevant.)
   (c) T_{gamma0} = exp(-theta_i gamma^0 gamma^i/2) = exp(lambda_IJ [gamma^I,gamma^J]/8) with lambda_{0i} = -theta_i (LLT spinor form of Sec. II A)
   (d) gamma^0 T^dagger gamma^0 = T^{-1}  for T = T_{gamma0}   (needed for psibar = chibar (-g)^{-1/4} sqrt(N) T, line 694)
 """
@@ -33,10 +34,8 @@ for u in ((1, 0, 0), (Rational(3, 5), Rational(4, 5), 0), (Rational(2, 7), Ratio
     Emag = sqrt(sum(En[i]**2 for i in (1, 2, 3)))
     Xhat = sum((En[i] / Emag * gamma[0] * gamma[i] for i in (1, 2, 3)), zeros(4))
     prod = (Xhat * Kp).applyfunc(sp.simplify)
-    plus_sign = (prod - Km).applyfunc(sp.simplify) == zeros(4)
-    minus_sign = (prod + Km).applyfunc(sp.simplify) == zeros(4)
-    L.note(f"[u={u}] (E_i/|E|) g^0 g^i T^-1 = +C^-_I g^0 g^I ? {plus_sign};  = -C^-_I g^0 g^I ? {minus_sign}")
-    L.check(f"[u={u}] minus solution = (E_i/|E|) gamma^0 gamma^i T^-1 up to global sign", plus_sign or minus_sign)
+    L.check(f"[u={u}] minus solution C^-_I g^0 g^I = -(E_i/|E|) g^0 g^i T^-1", (prod + Km).applyfunc(sp.simplify))
+    L.check(f"[u={u}] control: without the minus sign this FAILS", (prod - Km).applyfunc(sp.simplify) != zeros(4))
     # (c) LLT form
     T = Kp.inv().applyfunc(sp.simplify)
     lam = zeros(4)

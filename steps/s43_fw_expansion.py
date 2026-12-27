@@ -8,7 +8,8 @@ like psibar' O<- O<- O-> O-> psi' is an independent monomial.  Grading: E even, 
 Claims:
   (a) to O(1/m) the odd O(m^0) term cancels and the even part is  -m c^2 + c E<->/2 + (O<-^2 - 2 O<- O-> + O->^2)/(8m)
   (b) the remaining odd part at O(1/m) is a function of E and O (mixed E-O words), i.e. O' ~ f(E,O)/(m c^2) x (m c^2) ... suppressed by 1/m,
-      and a second transformation with O'/(2mc) removes it while changing the even part only at O(1/m^2).
+      and a second transformation with O'/(2mc) removes it while changing the even part only at O(1/m^3).  Here the remainder is
+      modelled by a generic odd operator Q/m with a right- and a left-acting part; S44 compares Eq. (NR) with a complete reduction.
   (c) flat-space plane-wave check of the sign: for O = i hbar gamma^i d_i on psi' = u e^{i k.x}, the quadratic term gives -hbar^2 k^2/(2m) ubar u
       (Schroedinger kinetic energy enters L as -H), and with the extra gamma^0 of a naive O = i hbar gamma^0 gamma^i d_i it would flip sign.
 """
@@ -46,15 +47,26 @@ L.check("O(1/m) even part = (O<-^2 - 2 O<- O-> + O->^2)/(8m)", sp.expand(pureO -
 L.note(f"O(1/m) odd remainder (coefficient of 1/m; E-O mixed words, i.e. O' ~ f(E,O)/(m c^2) x m c^2): {sp.factor(mixed)}")
 L.check("the O(1/m) remainder consists only of E-O mixed (odd) words", all((t.has(ER) or t.has(EL)) and (t.has(OR) or t.has(OL)) for t in sp.Add.make_args(mixed)))
 # second transformation: the odd remainder is an operator Q/m (Q built from E and O, order m^0). Removing it with
-# psi' = exp(Q_R/(2 m^2 c)) psi'' must not change the even sector at O(1/m):
+# psi' = exp(Q_R/(2 m^2 c)) psi'' must not change the even sector before O(1/m^3):
 Q_R, Q_L = sp.symbols("Q_R Q_L", commutative=False)
-core2 = -m * c**2 + c * (ER - EL) / 2 + c * (Q_R - Q_L) / (2 * m)
+even1 = (OL**2 - 2 * OL * OR + OR**2) / 8                # the O(1/m) even part of the first step
+core2 = -m * c**2 + c * (ER - EL) / 2 + even1 / m + c * (Q_R - Q_L) / (2 * m)
 eL2 = series_exp(-Q_L / (2 * m**2 * c), 3); eR2 = series_exp(Q_R / (2 * m**2 * c), 3)
 Lag2 = sp.expand(eL2 * core2 * eR2)
-L.check("second step: O(1/m) odd term c(Q_R - Q_L)/(2m) is cancelled and nothing else appears at O(1/m)", sp.expand(Lag2.coeff(m, -1)) == 0)
-L.check("second step: no new even (pure-Q) term at O(1/m); first Q^2 term at O(1/m^3)",
-        all(not (t.has(Q_R) or t.has(Q_L)) or t.has(ER) or t.has(EL) for t in sp.Add.make_args(sp.expand(Lag2.coeff(m, -1)) + sp.expand(Lag2.coeff(m, -2)))))
-L.note(f"second step, O(1/m^3) pure-Q part: {sp.factor(sp.Add(*[t for t in sp.Add.make_args(sp.expand(Lag2.coeff(m, -3))) if not (t.has(ER) or t.has(EL))]))}")
+
+
+def even_part(expr):
+    """Terms with an even number of odd letters (O, Q); E is even."""
+    def odd_letters(t):
+        return sum(f.exp if f.is_Pow else 1 for f in t.args_cnc()[1] if (f.base if f.is_Pow else f) in (OR, OL, Q_R, Q_L))
+    return sp.Add(*[t for t in sp.Add.make_args(sp.expand(expr)) if odd_letters(t) % 2 == 0])
+
+
+L.check("second step: the odd term c(Q_R - Q_L)/(2m) is cancelled, only the even part of the first step is left at O(1/m)", sp.expand(Lag2.coeff(m, -1) - even1))
+L.check("second step: the even part is unchanged through O(1/m^2)",
+        all(sp.expand(even_part(Lag2.coeff(m, k)) - want) == 0 for k, want in ((1, -c**2), (0, c * (ER - EL) / 2), (-1, even1), (-2, 0))))
+L.check("second step: the first change of the even part is (Q_L^2 - 2 Q_L Q_R + Q_R^2)/(8 m^3)",
+        sp.expand(even_part(Lag2.coeff(m, -3)) - (Q_L**2 - 2 * Q_L * Q_R + Q_R**2) / 8))
 
 # (c) plane-wave sign check (exact)
 k1, k2, k3 = symbols("k1 k2 k3", real=True)

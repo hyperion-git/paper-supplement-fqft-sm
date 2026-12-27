@@ -6,7 +6,8 @@
   After:  chibar[(i hbar c/2)(gamma^0 Dfrak_t + N gamma_chi^(y)i Dfrak_i)] chi = N chibar (c E_chi/2 + c O_chi/2) chi with
        E_chi = i hbar (Dfrak_t/N + chiE^i(y)_0 Dfrak_i) gamma^0,  O_chi = i hbar chiE^i(y)_ihat Dfrak_i gamma^ihat  -- no time derivative in the odd part,
        because chiE^(n)_ihat = n_mu chiE^mu_ihat = 0 (Schwinger gauge, S34).
-  Flat space (E = delta, N = 1, y = x): E = i hbar gamma^0 D_t, O = i hbar delta^i_ihat gamma^ihat D_i, kappa = 1.
+  Flat space (E = delta, N = 1, y = x): E = i hbar gamma^0 D_t, O = i hbar delta^i_ihat gamma^ihat D_i, kappa = 1;
+       D_t = tau^mu D_mu is the derivative with respect to x^0bar = ct, printed as D_0bar in the revised manuscript.
 Checked as exact matrix identities (derivative symbols commuting placeholders) with the S38 data.
 """
 import sys, os

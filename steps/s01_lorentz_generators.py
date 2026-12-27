@@ -3,7 +3,7 @@
 Paper statements:
   T = exp(lambda_IJ [gamma^I,gamma^J]/8),   Lambda = exp(lambda_IJ J^{IJ}/2),   lambda_IJ real antisymmetric,
   gamma^0 T^dagger = T^{-1} gamma^0,
-  E'^mu_I = Lambda_J^I E^mu_J   with  (Lambda^{-1})^I_J = Lambda_J^I,
+  E'^mu_I = Lambda_I^J E^mu_J   with  (Lambda^{-1})^I_J = Lambda_J^I,
   gamma'^mu D'_mu = T gamma^mu D_mu T^{-1}   (covariance).
 The paper does not write J^{IJ} out; we take the standard (J^{IJ})^K_L = eta^{IK} delta^J_L - eta^{JK} delta^I_L.
 
@@ -15,6 +15,10 @@ Blocked here:
       or                             T gamma^I T^{-1} = Lambda^I_J gamma^J
       holds for the standard J^{IJ}; tested for a boost and for a rotation separately (they differ only by a transpose,
       invisible for boosts, visible for rotations).
+  (e) The vierbein law, read literally: with (d), gamma'^mu = E'^mu_I gamma^I = T gamma^mu T^{-1} requires E'^mu_I = Lambda_I^J E^mu_J.
+      Control: summing over the first index of Lambda instead, E'^mu_I = Lambda_J^I E^mu_J (the index order printed at submission), fails for
+      a rotation; a pure boost cannot tell the two apart because its matrix Lambda_I^J is symmetric.
+      The dual law e'_mu^I = Lambda^I_J e_mu^J gives the inverse of E'^mu_I.
 """
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -84,4 +88,17 @@ for name, T, Lam in (("boost", T_b, Lam_b), ("rotation", T_r, Lam_r)):
     alt_form = (M - Lam).applyfunc(rsimp) == zeros(4)                    # T g^I T^-1 = Lambda^I_J g^J
     L.note(f"{name}: T g^I T^-1 = Lambda_J^I g^J (paper, = (Lambda^-1)^I_J): {paper_form};   T g^I T^-1 = Lambda^I_J g^J: {alt_form}")
     L.check(f"paper's intertwining orientation T g^I T^-1 = Lambda_J^I g^J holds with standard J^IJ ({name})", paper_form)
+
+# (e) vierbein law on a generic rational vierbein E[mu, I]
+E0 = eye(4) + rand_rational_matrix(5) / 3
+for name, T, Lam in (("boost", T_b, Lam_b), ("rotation", T_r, Lam_r)):
+    low = (eta * Lam * eta).applyfunc(rsimp)                              # low[I, J] = Lambda_I^J = eta_IK Lambda^K_L eta^{LJ}
+    Tinv = gamma[0] * dagger(T) * gamma[0]
+    rotated = [(T * g_ * Tinv).applyfunc(rsimp) for g_ in gamma_world(E0)]   # T gamma^mu T^-1
+    law = lambda M: all((x - y).applyfunc(rsimp) == zeros(4) for x, y in zip(gamma_world(E0 * M.T), rotated))   # E'[mu, I] = M[I, J] E[mu, J]
+    L.check(f"vierbein law E'^mu_I = Lambda_I^J E^mu_J  <=>  gamma'^mu = T gamma^mu T^-1 ({name})", law(low))
+    if name == "rotation":
+        L.check("control: E'^mu_I = Lambda_J^I E^mu_J (sum over the first index) FAILS for a rotation", not law(low.T))
+    e_new = E0.inv().T * Lam.T                                            # e'[mu, I] = Lambda^I_J e[mu, J]
+    L.check(f"dual vierbein e'_mu^I = Lambda^I_J e_mu^J is the inverse of E'^mu_I ({name})", ((E0 * low.T).T * e_new - I4).applyfunc(rsimp))
 L.finish()

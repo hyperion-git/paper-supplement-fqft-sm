@@ -1,6 +1,7 @@
 """S10 -- Foliation normal, lapse, induced metric (Sec. II B, lines 469-485).
 
-Fully symbolic: generic symmetric g^{mu nu} (10 symbols), generic gradient d_mu t (4 symbols), c.
+(a) to (c) are fully symbolic: generic symmetric g^{mu nu} (10 symbols), generic gradient d_mu t (4 symbols), c.  (d) keeps d_mu t and c
+symbolic and uses a generic rational vierbein.
   (a) n_mu = N d_mu(ct), N = 1/sqrt(c^2 g^{mu nu} d_mu t d_nu t)  =>  n_mu n^mu = 1
   (b) h_{mu nu} = g_{mu nu} - n_mu n_nu ;  h^mu_nu := g^{mu rho} h_{rho nu} projects: h^mu_nu n^nu = 0, h^mu_rho h^rho_nu = h^mu_nu
   (c) h^{mu nu} = g^{mu nu} - n^mu n^nu  and  h^{sigma rho} d_sigma(ct) = 0   (line 541)

@@ -38,8 +38,9 @@ for label, En in (("17/8 point", hyperboloid_point()), ("5/4 point generic dir",
     sols = sp.solve(eqs, [a, b], dict=True)
     Cp = K_matrix(En, +1)[1]; Cm = K_matrix(En, -1)[1]
     expected = {(Cp[0], -sqrt((E0 - 1) / 2)), (-Cp[0], sqrt((E0 - 1) / 2)), (Cm[0], -sqrt((E0 + 1) / 2)), (-Cm[0], sqrt((E0 + 1) / 2))}
-    found = {(sp.nsimplify(s[a]), sp.nsimplify(s[b])) for s in sols}
-    L.check(f"[{label}] Clifford-span ansatz has exactly 4 real solutions = {{+-K^+, +-K^-}}", len(sols) == 4 and found == {(sp.nsimplify(x), sp.nsimplify(y)) for x, y in expected})
+    same = lambda s_, e_: sp.simplify(s_[a] - e_[0]) == 0 and sp.simplify(s_[b] - e_[1]) == 0
+    L.check(f"[{label}] Clifford-span ansatz has exactly 4 real solutions = {{+-K^+, +-K^-}}",
+            len(sols) == 4 and len(expected) == 4 and all(sum(same(s_, e_) for s_ in sols) == 1 for e_ in expected))
 # (g) continuous limit
 th = symbols("theta", nonnegative=True)
 En_th = Matrix([sp.cosh(th), -sp.sinh(th), 0, 0])

@@ -54,15 +54,22 @@ for label, En in cases:
     L.check(f"[{label}] Lambda^T eta Lambda = eta", (LamUD.T * eta * LamUD - eta).applyfunc(sp.simplify))
     L.check(f"[{label}] det Lambda = 1, Lambda^0_0 = E0 >= 1", Matrix([sp.simplify(LamUD.det() - 1), sp.simplify(LamUD[0, 0] - En[0])]))
     L.check(f"[{label}] Lambda_I^J = (Lambda^{{-1}})^J_I", (Lam - LamUD.inv().T).applyfunc(sp.simplify))
-    if En.has(th):
-        u = (Rational(3, 5), Rational(4, 5), 0)
+
+# (e) Along the ray E^(n) = (cosh th, -sinh th u) the exponential is the solution of dLambda/dth = X Lambda, Lambda(0) = 1, with the
+# constant generator X = (lambda_IJ J^{IJ}/2)/th, lambda_0i = -th u_i.  Lambda is taken from the printed components, confirmed in (a).
+for u in ((Rational(3, 5), Rational(4, 5), 0), (Rational(2, 7), Rational(3, 7), Rational(6, 7))):
+    LamUD = eta * printed_Lambda(Matrix([sp.cosh(th), *[-sp.sinh(th) * d for d in u]])) * eta
+
+    def generator(sign):
         lam = zeros(4)
         for i in range(3):
-            lam[0, i + 1] = -th * u[i]; lam[i + 1, 0] = th * u[i]
-        Xv = sum((lam[I, J] * J_vec(I, J) / 2 for I in IDX for J in IDX), zeros(4))
-        # closed form of exp for a pure boost generator: use ODE check as in S32 to avoid heavy symbolic exp
-        s = symbols("s", real=True)
-        Lam_s = LamUD.subs(th, s)
-        L.check("[symbolic] Lambda(th) = exp(lambda_IJ J^IJ/2): Lambda(0) = 1 and dLambda/ds = (lambda J/2)/th * Lambda",
-                Matrix.vstack((Lam_s.subs(s, 0) - I4), (sp.diff(Lam_s, s) - (Xv / th) * Lam_s).applyfunc(sp.simplify)))
+            lam[0, i + 1], lam[i + 1, 0] = -sign * u[i], sign * u[i]
+        return sum((lam[I, J] * J_vec(I, J) / 2 for I in IDX for J in IDX), zeros(4))
+
+    L.check(f"[u={u}] Lambda = exp(lambda_IJ J^IJ/2) with lambda_0i = -theta_i: Lambda(0) = 1 and dLambda/dth = X Lambda",
+            Matrix.vstack(LamUD.subs(th, 0) - I4, sp.diff(LamUD, th) - generator(+1) * LamUD))
+    # cosh = 5/4, sinh = 3/4 at th = ln 2: an exact rational point, where a non-zero residual is decisive
+    at_ln2 = lambda M: M.subs({sp.cosh(th): Rational(5, 4), sp.sinh(th): Rational(3, 4)})
+    L.check(f"[u={u}] control: lambda_0i = +theta_i FAILS", not is_zero(at_ln2(sp.diff(LamUD, th) - generator(-1) * LamUD))
+            and is_zero(at_ln2(sp.diff(LamUD, th) - generator(+1) * LamUD)))
 L.finish()

@@ -1,10 +1,10 @@
 """S36 -- LLT covariance of the Dirac operator as stated in Sec. II A (lines 450-452), tested on exact jets.
 
-Statement: with psi' = T psi, T = exp(lambda_IJ(x)[g^I,g^J]/8), E'^mu_I = Lambda_J^I E^mu_J,
+Statement: with psi' = T psi, T = exp(lambda_IJ(x)[g^I,g^J]/8), E'^mu_I = Lambda_I^J E^mu_J,
             gamma'^mu D'_mu psi' = T gamma^mu D_mu psi,   D_mu = d_mu + Gamma_mu,   Gamma_mu = s * omega_{mu IJ}[g^I,g^J]/8 (paper: s = +1),
             omega'_{mu IJ} computed from E' by the SAME formula (line 444: derivative on slot J).
 The transformed vierbein is taken as forced by gamma'^mu = E'^mu_I gamma^I = T gamma^mu T^{-1} (so the test is independent of the
-J^{IJ} sign convention); S01 showed this coincides with the printed law E' = Lambda_J^I E for the standard J^{IJ}.
+J^{IJ} sign convention); S01 shows this is the printed law E'^mu_I = Lambda_I^J E^mu_J for the standard J^{IJ}.
 Cases (all exact): (i) finite pure boost lambda_01(x) with rational jet, (ii) finite pure rotation lambda_12(x), (iii) infinitesimal
 generic lambda_IJ(x) (all six generators, first order in eps), each on a generic curved background vierbein jet.
 Also: the naive Leibniz form  Gamma'_mu = T Gamma_mu T^{-1} - (d_mu T) T^{-1}  is compared with the omega' formula for both signs s.

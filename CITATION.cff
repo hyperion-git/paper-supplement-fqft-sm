@@ -19,8 +19,8 @@ authors:
     given-names: "Enno"
     orcid: "https://orcid.org/0000-0002-1126-6352"
 license: CC-BY-NC-4.0
-version: 1.0.0
-date-released: 2026-09-09
+version: 1.1.0
+date-released: 2026-12-27
 preferred-citation:
   type: article
   title: "Fermion quantum field theory on curved and non-inertial backgrounds in standard-Minkowski form"
@@ -41,4 +41,5 @@ preferred-citation:
       given-names: "Enno"
       orcid: "https://orcid.org/0000-0002-1126-6352"
   journal: "Physical Review D"
+  status: submitted
   year: 2026
